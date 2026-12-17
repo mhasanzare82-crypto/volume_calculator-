@@ -1,11 +1,11 @@
 {
-    "name": "Exm1",
-    "short_name": "Exm1",
+    "name": "Volume Calculator",
+    "short_name": "Volume Calculator",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",
     "theme_color": "#0175C2",
-    "description": "Exm1",
+    "description": "Volume Calculator",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [
