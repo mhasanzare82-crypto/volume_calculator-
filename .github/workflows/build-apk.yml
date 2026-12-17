@@ -5,6 +5,7 @@ on:
     branches:
       - main
       - feature/six-calculation-cards
+      - fix/analyzer-build
   workflow_dispatch:
 
 permissions:
