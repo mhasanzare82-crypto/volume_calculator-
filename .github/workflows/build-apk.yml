@@ -6,6 +6,7 @@ on:
       - main
       - feature/six-calculation-cards
       - fix/analyzer-build
+      - feature/liquidation-formula-84
   workflow_dispatch:
 
 permissions:
