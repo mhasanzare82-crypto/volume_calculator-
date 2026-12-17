@@ -1,5 +1,5 @@
-name: exm1
-description: A new Flutter project.
+name: volume_calculator
+description: Volume Calculator
 publish_to: 'none'
 
 version: 1.0.0+1
