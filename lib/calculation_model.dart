@@ -12,8 +12,8 @@ class CalculationDefinition {
     CalculationDefinition(CalculationKind.percentOfB, 'آ درصد از ب چقدر می‌شود؟', 'در کادر آ درصد موردنظر و در کادر ب مقدار پایه را وارد کنید.', 'مقدار محاسبه‌شده'),
     CalculationDefinition(CalculationKind.increaseByPercent, 'آ + ب درصد تغییر چقدر می‌شود؟', 'آ مقدار اولیه و ب درصد افزایش است.', 'مقدار پس از افزایش'),
     CalculationDefinition(CalculationKind.decreaseByPercent, 'آ - ب درصد تغییر چقدر می‌شود؟', 'آ مقدار اولیه و ب درصد کاهش است.', 'مقدار پس از کاهش'),
-    CalculationDefinition(CalculationKind.liquidationDistance, 'اهرم آ چقدر تا لیکویید شدن فاصله دارد؟', 'آ اهرم پوزیشن و ب درصد مارجین نگهداری است. تخمین ساده برای پوزیشن ایزوله خطی است و کارمزد، فاندینگ، مارجین کراس و پلکان صرافی را لحاظ نمی‌کند.', 'فاصله تقریبی تا لیکویید شدن'),
-    CalculationDefinition(CalculationKind.liquidationLeverage, 'آ درصد تغییر با چه اهرمی لیکویید می‌شود؟', 'آ درصد حرکت قیمت و ب درصد مارجین نگهداری است. خروجی تخمینی است و کارمزد، فاندینگ، مارجین کراس و پلکان صرافی را لحاظ نمی‌کند.', 'اهرم تقریبی'),
+    CalculationDefinition(CalculationKind.liquidationDistance, 'اهرم آ چقدر تا لیکویید شدن فاصله دارد؟', 'اهرم را در کادر آ وارد کنید. کادر ب فاصله تقریبی تا لیکوییدیشن را بر اساس فرمول ۸۴ تقسیم بر اهرم نمایش می‌دهد. نقاط مرجع: ۲۱۰x برابر ۰٫۴٪، ۱۰۵x برابر ۰٫۸٪ و ۵۲٫۵x برابر ۱٫۶٪. این محاسبه تخمینی است و شرایط واقعی صرافی، کارمزد، فاندینگ و نوع مارجین را لحاظ نمی‌کند.', 'فاصله تقریبی تا لیکویید شدن'),
+    CalculationDefinition(CalculationKind.liquidationLeverage, 'آ درصد تغییر با چه اهرمی لیکویید می‌شود؟', 'درصد فاصله قیمت تا لیکوییدیشن را در کادر آ وارد کنید. کادر ب اهرم متناظر را بر اساس فرمول ۸۴ تقسیم بر درصد فاصله نمایش می‌دهد. این محاسبه تخمینی است و شرایط واقعی صرافی، کارمزد، فاندینگ و نوع مارجین را لحاظ نمی‌کند.', 'اهرم تقریبی'),
   ];
 
   double calculate(double a, double b) {
@@ -28,15 +28,11 @@ class CalculationDefinition {
       case CalculationKind.decreaseByPercent:
         return a * (1 - b / 100);
       case CalculationKind.liquidationDistance:
-        if (a <= 0) throw const CalculationInputException('اهرم باید بزرگ‌تر از صفر باشد.');
-        if (b < 0 || b >= 100) throw const CalculationInputException('مارجین نگهداری باید از صفر تا کمتر از ۱۰۰ درصد باشد.');
-        final distance = 100 / a - b;
-        if (distance <= 0) throw const CalculationInputException('با این مقادیر فاصله مثبت و معتبری به دست نمی‌آید.');
-        return distance;
+        if (!a.isFinite || a <= 0) throw const CalculationInputException('اهرم باید بزرگ‌تر از صفر باشد.');
+        return 84 / a;
       case CalculationKind.liquidationLeverage:
-        if (a == 0) throw const CalculationInputException('درصد تغییر قیمت نمی‌تواند صفر باشد.');
-        if (b < 0 || b >= 100) throw const CalculationInputException('مارجین نگهداری باید از صفر تا کمتر از ۱۰۰ درصد باشد.');
-        return 100 / (a.abs() + b);
+        if (!a.isFinite || a <= 0) throw const CalculationInputException('درصد فاصله باید بزرگ‌تر از صفر باشد.');
+        return 84 / a;
     }
   }
 }
@@ -58,7 +54,7 @@ String normalizeCalculationDigits(String value) {
 
 String persianCalculationDigits(String value) {
   const digits = '۰۱۲۳۴۵۶۷۸۹';
-  return value.replaceAllMapped(RegExp(r'[0-9]'), (m) => digits[int.parse(m[0]!)]);
+  return value.replaceAllMapped(RegExp(r'[0-9]'), (m) => digits[int.parse(m[0]!)]); 
 }
 
 String formatCalculationResult(double value) {
@@ -68,5 +64,5 @@ String formatCalculationResult(double value) {
   text = text.replaceFirst(RegExp(r'0+$'), '').replaceFirst(RegExp(r'\.$'), '');
   final parts = text.split('.');
   final grouped = parts.first.replaceAllMapped(RegExp(r'\B(?=(\d{3})+(?!\d))'), (_) => ',');
-  return persianCalculationDigits(parts.length > 1 ? '$grouped.${parts[1]}' : grouped);
+  return persianCalculationDigits(parts.length > 1 ? '${grouped}.${parts[1]}' : grouped);
 }
