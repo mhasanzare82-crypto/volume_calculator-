@@ -64,5 +64,5 @@ String formatCalculationResult(double value) {
   text = text.replaceFirst(RegExp(r'0+$'), '').replaceFirst(RegExp(r'\.$'), '');
   final parts = text.split('.');
   final grouped = parts.first.replaceAllMapped(RegExp(r'\B(?=(\d{3})+(?!\d))'), (_) => ',');
-  return persianCalculationDigits(parts.length > 1 ? '${grouped}.${parts[1]}' : grouped);
+  return persianCalculationDigits(parts.length > 1 ? '$grouped.${parts[1]}' : grouped);
 }
