@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'calculation_detail_page.dart';
 import 'calculation_model.dart';
+import 'liquidation_calculator_page.dart';
 
 class CalculationHomePage extends StatelessWidget {
   const CalculationHomePage({super.key});
@@ -31,7 +32,9 @@ class CalculationHomePage extends StatelessWidget {
                 borderRadius: BorderRadius.circular(9),
                 child: InkWell(
                   borderRadius: BorderRadius.circular(9),
-                  onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => CalculationDetailPage(definition: item))),
+                  onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => item.kind == CalculationKind.liquidationDistance
+                      ? const LiquidationCalculatorPage()
+                      : CalculationDetailPage(definition: item))),
                   child: Container(
                     constraints: const BoxConstraints(minHeight: 74),
                     padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
