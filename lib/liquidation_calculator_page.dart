@@ -93,9 +93,11 @@ class _LiquidationCalculatorPageState extends State<LiquidationCalculatorPage> {
     // the larger deduction to avoid silently understating manually entered costs.
     final totalCostFromRate = notional * totalRate! / 100;
     final totalCostFromImpact = margin * impactRate! / 100;
-    final feeDeduction = totalCostFromRate > 0
-        ? totalCostFromRate
-        : totalCostFromImpact;
+    final feeDeduction = [
+      entryCost + exitCost,
+      totalCostFromRate,
+      totalCostFromImpact,
+    ].reduce((a, b) => a > b ? a : b);
     final marginBalance = margin - feeDeduction;
 
     final direction = _isLong ? 1.0 : -1.0;
@@ -188,7 +190,7 @@ class _LiquidationCalculatorPageState extends State<LiquidationCalculatorPage> {
               _section('کارمزدهای معامله'),
               const SizedBox(height: 5),
               const Text(
-                'چهار مقدار زیر قابل ویرایش‌اند. نرخ‌ها بر حسب درصد هستند؛ مجموع کارمزد و درصد اثر، دو نمایش از هزینه رفت‌وبرگشت‌اند و نباید با هم دوباره کسر شوند.',
+                'هر چهار مقدار قابل ویرایش‌اند. برای جلوگیری از دوباره‌شماری، در محاسبه مبلغ کارمزدیِ بزرگ‌تر میان جمع نرخ ورود و خروج، نرخ مجموع رفت‌وبرگشت و درصد اثر بر مارجین کسر می‌شود.',
                 textAlign: TextAlign.right,
                 style: TextStyle(fontSize: 11, color: Color(0xFF777777), height: 1.6),
               ),
